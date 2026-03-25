@@ -17,5 +17,6 @@
         <module>config-server</module>
         <module>employee-service</module>
         <module>position-service</module>
+        <module>eureka-server</module>
     </modules>
 </project>

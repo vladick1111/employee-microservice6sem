@@ -1,7 +1,11 @@
 package com.dolsoft.employee_service.controller;
 
 import com.dolsoft.employee_service.model.Employee;
+import com.dolsoft.employee_service.model.Position;
 import com.dolsoft.employee_service.service.EmployeeService;
+import com.dolsoft.employee_service.client.PositionDiscoveryClient;
+import com.dolsoft.employee_service.client.PositionRestTemplateClient;
+import com.dolsoft.employee_service.client.PositionFeignClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +18,15 @@ public class EmployeeController {
     
     @Autowired
     private EmployeeService employeeService;
+    
+    @Autowired
+    private PositionDiscoveryClient discoveryClient;
+
+    @Autowired
+    private PositionRestTemplateClient restTemplateClient;
+
+    @Autowired
+    private PositionFeignClient feignClient;
     
     @GetMapping
     public ResponseEntity<List<Employee>> getAllEmployees() {
@@ -47,5 +60,20 @@ public class EmployeeController {
     public ResponseEntity<Void> deleteEmployee(@PathVariable Long id) {
         employeeService.deleteEmployee(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/test/discovery/{positionId}")
+    public Position testDiscovery(@PathVariable Long positionId) {
+        return discoveryClient.getPosition(positionId);
+    }
+
+    @GetMapping("/test/rest/{positionId}")
+    public Position testRest(@PathVariable Long positionId) {
+        return restTemplateClient.getPosition(positionId);
+    }
+
+    @GetMapping("/test/feign/{positionId}")
+    public Position testFeign(@PathVariable Long positionId) {
+        return feignClient.getPosition(positionId);
     }
 }
